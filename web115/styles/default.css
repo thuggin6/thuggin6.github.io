@@ -209,8 +209,7 @@ textarea {
 
 /* Fieldset 2 Image Box */
 .image-box {
-  width: 200px;
-  height: 150px;
+  
   border: 2px dashed #aaa;
   display: flex;
   align-items: center;
