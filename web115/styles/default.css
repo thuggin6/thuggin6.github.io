@@ -27,24 +27,8 @@ nav {
   padding: 10px 20px;
   width: 100%;
 }
-nav ul {
-  list-style-type: none; 
-  margin: 0;
-  padding: 0;
-  display: flex; 
-  flex-wrap: nowrap; 
-  justify-content: center;
-  gap: 3px; /* Even spacing between items */
-}
-nav ul li a {
-  display: block;
-  white-space: nowrap;  
-  text-decoration: none; 
-  font-size: 12px;
-  font-weight: 500;
-  padding: 8px 10px;
-  border-radius: 4px;
-}
+
+
 .home-content {
   display: flex;
   flex-direction: column;
@@ -131,4 +115,145 @@ a:link {
 /*Visited link */
 a:visited {
   color: #FCEBE3; 
+}
+
+
+/* Reset list styles and arrange top-level items horizontally */
+nav > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  background-color: #a3386c;
+  flex-wrap: nowrap; 
+  justify-content: center;
+  gap: 3px; 
+
+}
+
+nav > ul > li {
+  position: relative;
+}
+
+nav ul li a {
+  display: block;
+  white-space: nowrap;  
+  text-decoration: none; 
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+
+
+nav a:hover {
+  background-color: #a3386c;
+}
+
+/* Hide the submenu by default and position it directly below FizzBuzz */
+nav ul ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: #a3386c;
+  min-width: 150px;
+}
+
+/* Show the submenu on hover or keyboard focus */
+nav > ul > li:hover > ul,
+nav > ul > li:focus-within > ul {
+  display: block; display: block;
+}
+#brand-heading2 {
+  display: flex;
+  align-items: center; 
+  gap: 16px;           
+}
+
+fieldset {
+  margin-bottom: 20px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+.field-group {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+textarea {
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Fieldset 2 Image Box */
+.image-box {
+  width: 200px;
+  height: 150px;
+  border: 2px dashed #aaa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  overflow: hidden;
+  background-color: #f9f9f9;
+}
+
+.image-box img {
+  max-width: 100%;
+  max-height: 100%;
+  display: none;
+}
+
+/* Fieldset 4 Horizontal Layout */
+.horizontal-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.row-controls,
+.form-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* Output styling */
+#output {
+  margin-top: 30px;
+  padding: 15px;
+  border-top: 2px solid #333;
 }

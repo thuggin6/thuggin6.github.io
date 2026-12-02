@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teresa Huggins's Theoretical Hummingbird &#9733; WEB115 - Introduction Form</title>
+  <link href="styles/default.css" rel="stylesheet" />
+  <link href="images/favicon_48x48.png" rel="icon" type="image/png" sizes="48x48" />
+  <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div data-include="components/header.html"></div>
+  <form id="mainForm">
+    <form id="mainForm">
+    <!-- Fieldset 1 -->
+    <fieldset>
+      <legend>General Info</legend>
+      <div class="field-group">
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" required value="King">
+      </div>
+      <div class="field-group">
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" required value="Moore">
+      </div>
+      <div class="field-group">
+        <label for="animal">Adjective Animal</label>
+        <input type="text" id="animal" required>
+      </div>
+    </fieldset>
+
+    <!-- Fieldset 2 -->
+    <fieldset>
+      <legend>Image Upload</legend>
+      <div class="field-group">
+        <div class="image-box">
+          <img id="imagePreview" src="" alt="Image Preview">
+          <span id="placeholderText">No image selected</span>
+        </div>
+        <input type="file" id="imageInput" accept="image/*">
+      </div>
+      <div class="field-group">
+        <label for="caption">Caption</label>
+        <input type="text" id="caption">
+      </div>
+    </fieldset>
+
+    <!-- Fieldset 3 -->
+    <fieldset>
+      <legend>Detailed Notes</legend>
+      <div class="field-group">
+        <label for="textarea1">Note 1</label>
+        <textarea id="textarea1" rows="3"></textarea>
+      </div>
+      <div class="field-group">
+        <label for="textarea2">Note 2</label>
+        <textarea id="textarea2" rows="3"></textarea>
+      </div>
+      <div class="field-group">
+        <label for="textarea3">Note 3</label>
+        <textarea id="textarea3" rows="3"></textarea>
+      </div>
+      <div class="field-group">
+        <label for="textarea4">Note 4</label>
+        <textarea id="textarea4" rows="3"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Fieldset 4 -->
+    <fieldset id="fieldset4">
+      <legend>Courses</legend>
+      <div id="courseRowsContainer">
+        <div class="horizontal-row" id="courseRow1">
+          <div class="col">
+            <label for="courseCode1">Course Code</label>
+            <input type="text" id="courseCode1">
+          </div>
+          <div class="col">
+            <label for="courseName1">Course Name</label>
+            <input type="text" id="courseName1">
+          </div>
+          <div class="col">
+            <label for="instructor1">Instructor</label>
+            <input type="text" id="instructor1">
+          </div>
+          <div class="col">
+            <label for="credits1">Credits</label>
+            <input type="text" id="credits1">
+          </div>
+        </div>
+      </div>
+      <div class="row-controls">
+        <button type="button" id="addRowBtn">Add</button>
+        <button type="button" id="removeRowBtn">Remove</button>
+      </div>
+    </fieldset>
+
+    <!-- Fieldset 5 -->
+    <fieldset>
+      <legend>Additional Details</legend>
+      <div class="field-group">
+        <label for="extra1">Additional Info 1</label>
+        <input type="text" id="extra1">
+      </div>
+      <div class="field-group">
+        <label for="extra2">Additional Info 2</label>
+        <input type="text" id="extra2">
+      </div>
+    </fieldset>
+
+    <!-- Submit & Reset -->
+    <div class="form-actions">
+      <button type="submit" id="submitBtn">Submit</button>
+      <button type="reset" id="resetBtn">Reset</button>
+    </div>
+  </form>
+
+  <!-- Output Section -->
+  <div id="output"></div>
+
+  <script src="scripts/include.js"></script>
+  <script src="scripts/introform.js"></script>
+  <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+</body>
+</html>

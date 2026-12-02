@@ -1,0 +1,88 @@
+body.jsoutline {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            margin: 40px;
+            background-color: #a3386c;
+            color: #F7F7F7;
+            display: flex;
+             max-width: 900px; /* Adjust this width to fit your table nicely */
+             margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Replicating Table Layout with CSS Grid */
+        .table-container {
+            width: 100%;
+            background-color: #a3386c;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table-header, .table-row {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr; /* 3 Columns */
+            align-items: center;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .table-header {
+            background-color: #a3386c;
+            color: #F7F7F7;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 12px 16px;
+        }
+
+        .cell {
+            padding: 12px 16px;
+        }
+
+        /* Native Details/Summary Formatting */
+        details {
+            width: 100%;
+        }
+
+        summary {
+            list-style: none; /* Hides default browser arrow */
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* Customizing clean expandable arrows using CSS markers */
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .level-0 > summary .table-row::before, 
+        .level-1 > summary .table-row::before{
+            content: "▶";
+            font-size: 0.75rem;
+            position: absolute;
+            left: 6px;
+            color: #06265d;
+            transition: transform 0.1s ease;
+        }
+
+        details[open] > summary > .table-row::before {
+            transform: rotate(90deg);
+        }
+
+        /* Indentation & Hierarchy Styling */
+        .level-0 > summary > .table-row { font-weight: bold; background-color: #a3386c; position: relative; padding-left: 12px;}
+        .level-1 > summary > .table-row { font-weight: 600; padding-left: 24px; position: relative;}
+        .level-2 > summary > .table-row { font-weight: 500; padding-left: 44px; color: #F7F7F7; position: relative;}
+        
+        /* Level 3 has no children, so it doesn't need <details> or an arrow */
+        .level-3 {
+            padding-left: 64px;
+            color: #F7F7F7;
+            font-size: 0.95rem;
+        }
+        .level-3::before {            
+            position: absolute;
+            left: 52px;
+            color: #F7F7F7;
+        }
+
