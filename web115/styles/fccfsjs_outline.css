@@ -1,4 +1,4 @@
-body.jsoutline {
+.jsoutline {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
             margin: 40px;
             background-color: #a3386c;
@@ -47,7 +47,13 @@ body.jsoutline {
         summary {
             list-style: none; /* Hides default browser arrow */
             cursor: pointer;
+            
+        }
+        summary:focus {
             outline: none;
+            /* Provide an accessible alternative focus indicator */
+            box-shadow: 0 0 0 2px #005fcc;
+            border-radius: 4px;
         }
 
         /* Customizing clean expandable arrows using CSS markers */
