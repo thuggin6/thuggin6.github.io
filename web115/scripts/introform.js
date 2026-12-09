@@ -8,7 +8,7 @@ const removeRowBtn = document.getElementById('removeRowBtn');
 const outputDiv = document.getElementById('output');
 
 
-let rowCount = 1;
+//let rowCount = 1;
 
 // Preview image when selected in Fieldset 2
 imageInput.addEventListener('change', function () {
@@ -48,6 +48,7 @@ addRowBtn.addEventListener('click', function () {
 
   courseRowsContainer.appendChild(newRow);
 });
+//standalone function to add a row
 
 // Remove the last added row in Fieldset 4 (keeps at least 1 row)
 removeRowBtn.addEventListener('click', function () {
@@ -85,7 +86,8 @@ form.addEventListener('submit', function (e) {
   const altComp = document.getElementById('textarea6').value;
 
   // Gather Fieldset 4 values into bullet list items
-  let coursesListHTML = '<ul>';
+  let rowCount = courseRowsContainer.children.length;
+  let coursesListHTML = '<ol>';
   for (let i = 1; i <= rowCount; i++) {
     const code = document.getElementById(`courseCode${i}`).value;
     const name = document.getElementById(`courseName${i}`).value;
@@ -95,27 +97,34 @@ form.addEventListener('submit', function (e) {
       coursesListHTML += `<li><strong>${code}</strong> - ${name}  ${reason})</li>`;
     }
   }
-  coursesListHTML += '</ul>';
+  coursesListHTML += '</ol>';
 
   // Gather Fieldset 5 values
-  const quote = document.getElementById('quote1').value;
+  const quote1 = document.getElementById('quote1').value;
   const quoteAuthor = document.getElementById('quoteauthor').value;
 
   // Output values below the form
   outputDiv.innerHTML = `
+    <h6 class="label">${firstName} ${lastName}  | ${animal}</h6>
     <figure><dl><dt><img src="${exactSRC}" alt="${alttext}" style="max-width: 200px;"><dd>${caption}</dd></dl></figure>
-    <p>My Name is ${firstName}. ${introText} Click here to view  <a href="${classContract}">contract</a></p>    
-    <p><strong>Caption:</strong> ${caption}</p>
-    <p><strong>Personal Background:</strong> ${personal}</p>
-    <p><strong>Professional Background:</strong> ${professional}</p>
-    <p><strong>Academic Background:</strong> ${academic}</p>
-    <p><strong>Primary Work Computer</strong> ${primaryComp}</p>
-    <p><strong>Primary Work Location</strong> ${primaryLoc}</p>
-    <p><strong>Alternate Computer & Location:</strong> ${altComp}</p>
-    <p><strong>Courses:</strong></p>
-    ${coursesListHTML}
-    <p>${quote}</p>
-    <p>${quoteAuthor}</p>
+    <p>My Name is ${firstName}. ${introText} Click here to view  <a href="${classContract}">contract</a></p>  
+    <ul>
+    <li><strong>Personal Background: </strong> ${personal}</li>
+    <li><strong>Professional Background: </strong> ${professional}</li>
+    <li><strong>Academic Background: </strong> ${academic}</li>
+    <li><strong>Primary Work Computer: </strong> ${primaryComp}</li>
+    <li><strong>Primary Work Location: </strong> ${primaryLoc}</li>
+    <li><strong>Alternate Computer & Location: </strong> ${altComp}</li>
+    <li><strong>Courses I'm Taking & Why: </strong>
+    ${coursesListHTML}</li></ul>
+    <div class="quote">
+        <figure >
+          <blockquote>
+              ${quote1}
+          </blockquote>
+          <figcaption>${quoteAuthor}</figcaption>
+        </figure>
+    </div>
   `;
 });
 
