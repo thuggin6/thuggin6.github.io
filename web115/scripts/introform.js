@@ -130,15 +130,15 @@ form.addEventListener('submit', function (e) {
 
 // Clear image preview and output when Reset is clicked
 form.addEventListener('reset', function () {
-  imagePreview.src = 'images/teresa_team_spirit2_a.png';
 
   //reset to the initial 3 rows
   while (courseRowsContainer.children.length > 3) {
     courseRowsContainer.firstElementChild.remove();
   }
-
-  imagePreview.style.display = 'none';
-  placeholderText.style.display = 'block';
-  outputDiv.innerHTML = "";
   
+  outputDiv.innerHTML = "";
+  imagePreview.src = "images/teresa_team_spirit2_a.png";
+  imagePreview.alt = "Clemson Tiger Paw";
+  imagePreview.style.display = 'block';  
+  placeholderText.style.display = 'none';
 });
