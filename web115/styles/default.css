@@ -179,6 +179,7 @@ fieldset {
   padding: 15px;
   border: 1px solid #ccc;
   border-radius: 5px;
+  
 }
 
 legend {
@@ -209,20 +210,26 @@ textarea {
 
 /* Fieldset 2 Image Box */
 .image-box {
-  
-  border: 2px dashed #aaa;
+  width: 300px;
+  height: 200px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 8px;
-  overflow: hidden;
   background-color: #f9f9f9;
+  overflow: hidden;
 }
 
 .image-box img {
   max-width: 100%;
   max-height: 100%;
   display: none;
+}
+
+#imagePreview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; 
+  display: block; 
 }
 
 /* Fieldset 4 Horizontal Layout */

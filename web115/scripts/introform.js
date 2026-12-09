@@ -7,6 +7,7 @@ const addRowBtn = document.getElementById('addRowBtn');
 const removeRowBtn = document.getElementById('removeRowBtn');
 const outputDiv = document.getElementById('output');
 
+
 let rowCount = 1;
 
 // Preview image when selected in Fieldset 2
@@ -25,27 +26,23 @@ imageInput.addEventListener('change', function () {
 
 // Add a new row of 4 horizontal inputs with unique IDs in Fieldset 4
 addRowBtn.addEventListener('click', function () {
-  rowCount++;
-  const newRow = document.createElement('div');
+  let newRow = courseRowsContainer.children.length + 1;
+  newRow = document.createElement('div');
   newRow.className = 'horizontal-row';
-  newRow.id = `courseRow${rowCount}`;
+  newRow.id = `courseRow${newRow}`;
 
   newRow.innerHTML = `
     <div class="col">
-      <label for="courseCode${rowCount}">Course Code</label>
-      <input type="text" id="courseCode${rowCount}">
+      <label for="courseCode${newRow}">Course Code</label>
+      <input type="text" id="courseCode${newRow}">
     </div>
     <div class="col">
-      <label for="courseName${rowCount}">Course Name</label>
-      <input type="text" id="courseName${rowCount}">
+      <label for="courseName${newRow}">Course Name</label>
+      <input type="text" id="courseName${newRow}">
     </div>
     <div class="col">
-      <label for="instructor${rowCount}">Instructor</label>
-      <input type="text" id="instructor${rowCount}">
-    </div>
-    <div class="col">
-      <label for="credits${rowCount}">Credits</label>
-      <input type="text" id="credits${rowCount}">
+      <label for="reason${newRow}">Why take</label>
+      <input type="text" id="reason${newRow}">
     </div>
   `;
 
@@ -54,73 +51,85 @@ addRowBtn.addEventListener('click', function () {
 
 // Remove the last added row in Fieldset 4 (keeps at least 1 row)
 removeRowBtn.addEventListener('click', function () {
-  if (rowCount > 1) {
-    const lastRow = document.getElementById(`courseRow${rowCount}`);
-    courseRowsContainer.removeChild(lastRow);
-    rowCount--;
+  if (courseRowsContainer.children.length > 1) {
+    courseRowsContainer.lastElementChild.remove();
   }
 });
 
 // Handle Form Submission
 form.addEventListener('submit', function (e) {
   e.preventDefault();
+ 
 
   // Gather Fieldset 1 values
   const firstName = document.getElementById('firstName').value;
   const lastName = document.getElementById('lastName').value;
   const animal = document.getElementById('animal').value;
 
+  // Gather text area information
+  const introText = document.getElementById('introtext').value;
+  const classContract = document.getElementById('contract').value;
+
   // Gather Fieldset 2 values
   const caption = document.getElementById('caption').value;
   const imgSrc = imagePreview.style.display === 'block' ? imagePreview.src : '';
+  const exactSRC = imagePreview.getAttribute('src');
+  const alttext = document.getElementById('altimgtext').value;
 
   // Gather Fieldset 3 values
-  const note1 = document.getElementById('textarea1').value;
-  const note2 = document.getElementById('textarea2').value;
-  const note3 = document.getElementById('textarea3').value;
-  const note4 = document.getElementById('textarea4').value;
+  const personal = document.getElementById('textarea1').value;
+  const professional = document.getElementById('textarea2').value;
+  const academic = document.getElementById('textarea3').value;
+  const primaryComp = document.getElementById('textarea4').value;
+  const primaryLoc = document.getElementById('textarea5').value;
+  const altComp = document.getElementById('textarea6').value;
 
   // Gather Fieldset 4 values into bullet list items
   let coursesListHTML = '<ul>';
   for (let i = 1; i <= rowCount; i++) {
     const code = document.getElementById(`courseCode${i}`).value;
     const name = document.getElementById(`courseName${i}`).value;
-    const instructor = document.getElementById(`instructor${i}`).value;
-    const credits = document.getElementById(`credits${i}`).value;
+    const reason = document.getElementById(`reason${i}`).value;
 
-    if (code || name || instructor || credits) {
-      coursesListHTML += `<li><strong>${code}</strong> - ${name} (Instructor: ${instructor}, Credits: ${credits})</li>`;
+    if (code || name || reason) {
+      coursesListHTML += `<li><strong>${code}</strong> - ${name}  ${reason})</li>`;
     }
   }
   coursesListHTML += '</ul>';
 
   // Gather Fieldset 5 values
-  const extra1 = document.getElementById('extra1').value;
-  const extra2 = document.getElementById('extra2').value;
+  const quote = document.getElementById('quote1').value;
+  const quoteAuthor = document.getElementById('quoteauthor').value;
 
   // Output values below the form
   outputDiv.innerHTML = `
-    <h2>Submitted Information</h2>
-    <p><strong>First Name:</strong> ${firstName}</p>
-    <p><strong>Last Name:</strong> ${lastName}</p>
-    <p><strong>Animal:</strong> ${animal}</p>
-    ${imgSrc ? `<p><img src="${imgSrc}" alt="Submitted Image" style="max-width: 200px;"></p>` : ''}
+    <figure><dl><dt><img src="${exactSRC}" alt="${alttext}" style="max-width: 200px;"><dd>${caption}</dd></dl></figure>
+    <p>My Name is ${firstName}. ${introText} Click here to view  <a href="${classContract}">contract</a></p>    
     <p><strong>Caption:</strong> ${caption}</p>
-    <p><strong>Note 1:</strong> ${note1}</p>
-    <p><strong>Note 2:</strong> ${note2}</p>
-    <p><strong>Note 3:</strong> ${note3}</p>
-    <p><strong>Note 4:</strong> ${note4}</p>
+    <p><strong>Personal Background:</strong> ${personal}</p>
+    <p><strong>Professional Background:</strong> ${professional}</p>
+    <p><strong>Academic Background:</strong> ${academic}</p>
+    <p><strong>Primary Work Computer</strong> ${primaryComp}</p>
+    <p><strong>Primary Work Location</strong> ${primaryLoc}</p>
+    <p><strong>Alternate Computer & Location:</strong> ${altComp}</p>
     <p><strong>Courses:</strong></p>
     ${coursesListHTML}
-    <p><strong>Additional Info 1:</strong> ${extra1}</p>
-    <p><strong>Additional Info 2:</strong> ${extra2}</p>
+    <p>${quote}</p>
+    <p>${quoteAuthor}</p>
   `;
 });
 
 // Clear image preview and output when Reset is clicked
 form.addEventListener('reset', function () {
-  imagePreview.src = '';
+  imagePreview.src = 'images/teresa_team_spirit2_a.png';
+
+  //reset to the initial 3 rows
+  while (courseRowsContainer.children.length > 3) {
+    courseRowsContainer.firstElementChild.remove();
+  }
+
   imagePreview.style.display = 'none';
   placeholderText.style.display = 'block';
-  outputDiv.innerHTML = '';
+  outputDiv.innerHTML = "";
+  
 });

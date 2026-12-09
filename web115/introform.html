@@ -9,23 +9,39 @@
   <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
 </head>
 <body>
+  <!--div used to organized form-->
+  <!--classes/ids used per instructions-->  
   <div data-include="components/header.html"></div>
+  <main>
+  <h2>Introduction Form</h2> 
   <form id="mainForm">
-    <form id="mainForm">
+    <!-- Fieldset a -->
+    <fieldset>
+      <legend>About Me</legend>
+      <div class="field-group">
+        <label for="introtext">Intro Summary:</label>
+        <textarea id="introtext" name="introtext" rows="4">I am currently in the Artificial Intelligence program and seeking a certificate in Web Development. I am looking forward to graduation May 2027. It has been a journey to get to this point.</textarea>
+      </div>
+      <div class="field-group">
+        <label for="contract">Contract URL</label>
+        <input type="text" id="contract" name="contract" required value="contract.html">
+      </div>
+    </fieldset>
+
     <!-- Fieldset 1 -->
     <fieldset>
       <legend>General Info</legend>
       <div class="field-group">
         <label for="firstName">First Name</label>
-        <input type="text" id="firstName" required value="King">
+        <input type="text" id="firstName" name="firstName" required value="Teresa">
       </div>
       <div class="field-group">
         <label for="lastName">Last Name</label>
-        <input type="text" id="lastName" required value="Moore">
+        <input type="text" id="lastName" name="lastName" required value="Huggins">
       </div>
       <div class="field-group">
         <label for="animal">Adjective Animal</label>
-        <input type="text" id="animal" required>
+        <input type="text" id="animal" name="animal" value="Theoretical Hummingbird" required>
       </div>
     </fieldset>
 
@@ -34,61 +50,102 @@
       <legend>Image Upload</legend>
       <div class="field-group">
         <div class="image-box">
-          <img id="imagePreview" src="" alt="Image Preview">
-          <span id="placeholderText">No image selected</span>
+          <img id="imagePreview" src="images/teresa_team_spirit2_a.png" alt="description here">
+          <span id="placeholderText"></span>
         </div>
-        <input type="file" id="imageInput" accept="image/*">
+        <label for="imageInput">Upload Image</label>
+        <input type="file" id="imageInput" name="imageInput" accept="image/*">
+      </div>
+      <div class="field-group">
+        <label for="altimgtext">Alternate Text</label>
+        <input type="text" id="altimgtext" name="altimgtext" value="Introduction Image">
       </div>
       <div class="field-group">
         <label for="caption">Caption</label>
-        <input type="text" id="caption">
+        <input type="text" id="caption" name="caption" value="Proud Chemistry Alumni">
       </div>
     </fieldset>
 
     <!-- Fieldset 3 -->
     <fieldset>
-      <legend>Detailed Notes</legend>
+      <legend>Personal Details</legend>
       <div class="field-group">
-        <label for="textarea1">Note 1</label>
-        <textarea id="textarea1" rows="3"></textarea>
+        <label for="textarea1">Personal Background</label>
+        <textarea id="textarea1" name="textarea1" rows="3">Moved from South Carolina to Charlotte a couple years back.</textarea>
       </div>
       <div class="field-group">
-        <label for="textarea2">Note 2</label>
-        <textarea id="textarea2" rows="3"></textarea>
+        <label for="textarea2">Professional Background</label>
+        <textarea id="textarea2" name="textarea2" rows="3">Currently a Software Engineer in the Financial Industry.</textarea>
       </div>
       <div class="field-group">
-        <label for="textarea3">Note 3</label>
-        <textarea id="textarea3" rows="3"></textarea>
+        <label for="textarea3">Academic Background</label>
+        <textarea id="textarea3" name="textarea3" rows="3">I have a BS in Chemistry. After working as a chemist for a couple of years, I went back to get a programming degree.</textarea>
       </div>
       <div class="field-group">
-        <label for="textarea4">Note 4</label>
-        <textarea id="textarea4" rows="3"></textarea>
+        <label for="textarea4">Primary Work Computer</label>
+        <textarea id="textarea4" name="textarea4" rows="3">Currently have an Asus laptop which I do all my work.</textarea>
+      </div>
+      <div class="field-group">
+        <label for="textarea5">Primary Work Location</label>
+        <textarea id="textarea5" name="textarea5" rows="3">Home</textarea>
+      </div>
+      <div class="field-group">
+        <label for="textarea6">Alternate Computer & Location:</label>
+        <textarea id="textarea6" name="textarea6" rows="3"> A desktop at home.</textarea>
       </div>
     </fieldset>
+    
 
     <!-- Fieldset 4 -->
     <fieldset id="fieldset4">
-      <legend>Courses</legend>
+      <legend>Courses I'm Taking & Why</legend>
       <div id="courseRowsContainer">
         <div class="horizontal-row" id="courseRow1">
           <div class="col">
             <label for="courseCode1">Course Code</label>
-            <input type="text" id="courseCode1">
+            <input type="text" id="courseCode1" name="courseCode1" value="WEB140">
           </div>
           <div class="col">
             <label for="courseName1">Course Name</label>
-            <input type="text" id="courseName1">
+            <input type="text" id="courseName1" name="courseName1"  value="Web Development tools:">
           </div>
           <div class="col">
-            <label for="instructor1">Instructor</label>
-            <input type="text" id="instructor1">
+            <label for="reason1">Why take</label>
+            <input type="text" id="reason1" name="reason1" value="Required for degree">
+          </div>
+        </div>
+
+        <div class="horizontal-row" id="courseRow2">
+          <div class="col">
+            <label for="courseCode2">Course Code</label>
+            <input type="text" id="courseCode2" value="WEB115">
           </div>
           <div class="col">
-            <label for="credits1">Credits</label>
-            <input type="text" id="credits1">
+            <label for="courseName2">Course Name</label>
+            <input type="text" id="courseName2" value="Web Markup and Scripting:">
+          </div>
+          <div class="col">
+            <label for="reason2">Why take</label>
+            <input type="text" id="reason2" value="Required for degree">
+          </div>
+        </div>
+            
+        <div class="horizontal-row" id="courseRow3">
+          <div class="col">
+            <label for="courseCode3">Course Code</label>
+            <input type="text" id="courseCode3" value="CSC161">
+          </div>
+          <div class="col">
+            <label for="courseName3">Course Name</label>
+            <input type="text" id="courseName3" value="Deep Learning:">
+          </div>
+          <div class="col">
+            <label for="reason3">Why take</label>
+            <input type="text" id="reason3" value="Required for degree">
           </div>
         </div>
       </div>
+      
       <div class="row-controls">
         <button type="button" id="addRowBtn">Add</button>
         <button type="button" id="removeRowBtn">Remove</button>
@@ -97,14 +154,14 @@
 
     <!-- Fieldset 5 -->
     <fieldset>
-      <legend>Additional Details</legend>
+      <legend>Quote</legend>
       <div class="field-group">
-        <label for="extra1">Additional Info 1</label>
-        <input type="text" id="extra1">
+        <label for="quote1">Quote</label>
+        <input type="text" id="quote1" value="You may encounter many defeats, but you must not be defeated.">
       </div>
       <div class="field-group">
-        <label for="extra2">Additional Info 2</label>
-        <input type="text" id="extra2">
+        <label for="quoteauthor">Author</label>
+        <input type="text" id="quoteauthor" value="— Maya Angelou">
       </div>
     </fieldset>
 
@@ -117,7 +174,9 @@
 
   <!-- Output Section -->
   <div id="output"></div>
-
+  </main>
+  <!--footer-->
+  <div data-include="components/footer.html"></div>
   <script src="scripts/include.js"></script>
   <script src="scripts/introform.js"></script>
   <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
