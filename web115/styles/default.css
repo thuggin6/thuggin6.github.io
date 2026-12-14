@@ -263,3 +263,10 @@ button {
   padding: 15px;
   border-top: 2px solid #333;
 }
+.page-section {
+      display: none;
+    }
+
+.page-section.active {
+  display: block;
+}
