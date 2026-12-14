@@ -1,33 +1,53 @@
 @charset "utf-8";
 /*---------------------------------------------------------------------Form Format Begin------------------------------------------------------------------------*/
-#form_container {
+#form-container {
   width: 100%;
   box-sizing: border-box;
-  background: #FFDAB9;
+  background: #b67c4a;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);   
 }
-.form-group {
-            margin-bottom: 15px;
-}
 
-#fizzbuzz_form {
+.name-row {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;          
-}
-
-#fizzbuzz_form .form-group {
-    /*display: flex;
-    flex-direction: column; 
-    gap: 5px; */
+    gap: 1rem;
+    align-items: flex-end;
     width: 100%;
 }
 
+#fizzbuzz-form fieldset {
+  margin: 0;
+}
 
-#fizzbuzz_form button[type="submit"] {
+#fizzbuzz-form .name-row .form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    width: auto;
+    flex: 1;
+}
+
+#fizzbuzz-form .name-row .form-group:nth-child(2) {
+    flex: 0 0 160px;
+}
+
+#fizzbuzz-form {
+    width: fit-content;
+  margin: 0 auto;
+  text-align: center;   
+}
+
+#fizzbuzz-form legend {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  margin-bottom: 0.5rem;
+  float: left; /* Pulls the legend cleanly inside the fieldset box */
+}
+
+
+#fizzbuzz-form button[type="submit"] {
    display: block;
    margin: 20px auto 0 auto;
 }
@@ -35,8 +55,8 @@
 label {
      display: block;
      margin-bottom: 5px;
-     font-weight: bold;
-     color: #555;
+     font-weight: bold;     
+     font-size: 1.15rem;
 }
  input[type="text"] {
     width: 100%;
@@ -56,20 +76,22 @@ button {
     border: none;
     border-radius: 4px;
     cursor: pointer;  
+    font-weight: bold;
   
 }
 button:hover {
     background-color: #ff8597;
 }
 
-#results_container {
+#results-container {
   width: 100%;
   box-sizing: border-box;
-  background: #FFDAB9;
+  background: #b67c4a;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);   
   display: none;
+  margin-top: 25px;
 }
 
 

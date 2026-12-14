@@ -1,11 +1,11 @@
 function nextQuestion(inputName){
-    const listContainer = document.getElementById('results_container');
+    const listContainer = document.getElementById('results-container');
     
     //make results container visible
     listContainer.style.display = "block";
 
     // Add the results greeting to header
-    document.getElementById('results_msg').innerText = "Time to Count , " + inputName + "...";
+    document.getElementById('results-msg').innerText = "Time to Count , " + inputName + "...";
 }
 
 //check if a counter value is evenly divisible by a number
@@ -24,9 +24,9 @@ function generateGreeting(event) {
         const originalGreeting = document.querySelector('#greeting').textContent;
 
         // Get values using DOM
-        const firstName = document.getElementById('first_name').value.trim();
-        const middleInitial = document.getElementById('middle_initial').value.trim();
-        const lastName = document.getElementById('last_name').value.trim();
+        const firstName = document.getElementById('first-name').value.trim();
+        const middleInitial = document.getElementById('middle-name').value.trim();
+        const lastName = document.getElementById('last-name').value.trim();
 
         // Construct Fullname
         let fullName = firstName;
@@ -43,7 +43,7 @@ function generateGreeting(event) {
         // Add the new greeting to header
         document.getElementById('greeting').innerText = newGreeting;
 
-        document.getElementById("form_container").style.display = "none";
+        //document.getElementById("form-container").style.display = "none";
 
         nextQuestion(firstName);
         
@@ -52,11 +52,11 @@ function generateGreeting(event) {
 
 function generateText(){
     
-    const listContainer = document.getElementById('results_container');
-    const counter = document.getElementById('count_value').value;
-    const firstDivisor = document.getElementById('first_divisor').value;
-    const secondDivisor = document.getElementById('second_divisor').value;
-    const thirdDivisor = document.getElementById('third_divisor').value;
+    const listContainer = document.getElementById('results-container');
+    const counter = document.getElementById('count-value').value;
+    const firstDivisor = document.getElementById('first-divisor').value;
+    const secondDivisor = document.getElementById('second-divisor').value;
+    const thirdDivisor = document.getElementById('third-divisor').value;
 
     const rules = [
         { divisor: firstDivisor, word: (document.getElementById('word1').value).trim().split(' ')[0] },
@@ -103,16 +103,16 @@ function generateText(){
     
 function resetPage(){
     //Reset header
-    document.getElementById('greeting').innerText = "Welcome to Sugar Queen Bakery";
+    document.getElementById('greeting').innerText = "Welcome to Sugar Queen Bakery!";
 
     //hide results
-    document.getElementById('results_container').style.display = "none";
+    document.getElementById('results-container').style.display = "none";
 
     //restore form visibility
-    document.getElementById("form_container").style.display = "block";
+    document.getElementById("form-container").style.display = "block";
 
     //reset the content of the form
-    document.getElementById("fizzbuzz_form").reset(); 
+    document.getElementById("fizzbuzz-form").reset(); 
 
 }
 
@@ -124,7 +124,7 @@ function handleResultsreset() {
     myList.replaceChildren();
 
     //reset form
-    document.getElementById("results_form").reset();    
+    document.getElementById("results-form").reset();    
     
 
 }
