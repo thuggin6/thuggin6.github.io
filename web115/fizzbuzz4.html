@@ -54,23 +54,25 @@
             <form id="results-form">
                 <fieldset>
                     <legend>Check Number</legend>
-                    <label for="count-value">Enter Counter</label>
-                    <input type="number" id="count-value"  name="count-value" min="1"  value=125 required>
-                    <label for="first-divisor">Enter first divisor:</label>
-                    <input type="number" id="first-divisor"  name="first-divisor" min="1"  required>
-                    <label for="second-divisor">Enter second divisor:</label>
-                    <input type="number" id="second-divisor"  name="second-divisor" min="1" required onchange="if(this.value <= 0) this.value = 1;">
-                    <label for="third-divisor">Enter third divisor:</label>
-                    <input type="number" id="third-divisor"  name="third-divisor" min="1" required onchange="if(this.value <= 0) this.value = 1;">
+                    <p class="resultsnumber-row">
+                        <label for="count-value">Enter Counter
+                        <input type="number" id="count-value"  name="count-value" min="1"  value=125 required></label>
+                        <label for="first-divisor">Enter first divisor:
+                        <input type="number" id="first-divisor"  name="first-divisor" min="1"  required></label>
+                        <label for="second-divisor">Enter second divisor:
+                        <input type="number" id="second-divisor"  name="second-divisor" min="1" required onchange="if(this.value <= 0) this.value = 1;"></label>
+                        <label for="third-divisor">Enter third divisor:
+                        <input type="number" id="third-divisor"  name="third-divisor" min="1" required onchange="if(this.value <= 0) this.value = 1;"></label>
+                    </p>
                 </fieldset>
                 <fieldset>
                     <legend>Enter one word per input below.</legend>
-                    <label for="word1">Word 1</label>
-                    <input type="text" id="word1" name="word-1" placeholder="Puff" required>
-                    <label for="word2">Word 2</label>
-                    <input type="text" id="word2" name="word-2" placeholder="Pastry" required>
-                    <label for="word3">Word 3</label>
-                    <input type="text" id="word3" name="word-3" placeholder="Bang!" required>
+                    <label for="word1">Word 1
+                    <input type="text" id="word1" name="word-1" placeholder="Puff" required></label>
+                    <label for="word2">Word 2
+                    <input type="text" id="word2" name="word-2" placeholder="Pastry" required></label>
+                    <label for="word3">Word 3
+                    <input type="text" id="word3" name="word-3" placeholder="Bang!" required></label>
                 </fieldset>
                 <button type="button" onclick="generateText(event)">View Results</button>
                 <button type="button" onclick="handleResultsreset()">Clear Results</button>                   
