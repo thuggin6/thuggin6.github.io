@@ -104,4 +104,8 @@ button:hover {
 .resultsnumber-row input {
     margin-top: 5px;
 }
+
+#greeting {
+  font-size: 2rem; 
+}
 /*---------------------------------------------------------------------Form Format End---------------------------------------------------------------*/
