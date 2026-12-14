@@ -267,6 +267,6 @@ button {
       display: none;
     }
 
-.page-section.active {
+.active {
   display: block;
 }
