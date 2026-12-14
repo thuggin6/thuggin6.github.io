@@ -106,7 +106,7 @@ form.addEventListener('submit', function (e) {
   // Output values below the form
   outputDiv.innerHTML = `
     <h6 class="label">${firstName} ${lastName}  | ${animal}</h6>
-    <figure><dl><dt><img src="${exactSRC}" alt="${alttext}" style="max-width: 200px;"><dd>${caption}</dd></dl></figure>
+    <figure><dl><dt><img src="${exactSRC}" alt="${alttext}" width: "300" /></dt><dd>${caption}</dd></dl></figure>
     <p>My Name is ${firstName}. ${introText} Click here to view  <a href="${classContract}">contract</a></p>  
     <ul>
     <li><strong>Personal Background: </strong> ${personal}</li>
@@ -118,7 +118,7 @@ form.addEventListener('submit', function (e) {
     <li><strong>Courses I'm Taking & Why: </strong>
     ${coursesListHTML}</li></ul>
     <div class="quote">
-        <figure >
+        <figure>
           <blockquote>
               ${quote1}
           </blockquote>

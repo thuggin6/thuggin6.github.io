@@ -83,7 +83,7 @@ dd {
     text-align: left;
 }
 
-blockquote{
+blockquote, figcaption{
     font-style: italic;
 }
 
