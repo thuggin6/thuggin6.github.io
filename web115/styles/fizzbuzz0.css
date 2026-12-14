@@ -3,7 +3,7 @@
 #form-container {
   width: 100%;
   box-sizing: border-box;
-  background: #b67c4a;
+  background: #874627;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);   
@@ -86,7 +86,7 @@ button:hover {
 #results-container {
   width: 100%;
   box-sizing: border-box;
-  background: #b67c4a;
+  background: #874627;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);   
@@ -104,4 +104,4 @@ button:hover {
 .resultsnumber-row input {
     margin-top: 5px;
 }
-/*---------------------------------------------------------------------Form Format End------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------Form Format End---------------------------------------------------------------*/
