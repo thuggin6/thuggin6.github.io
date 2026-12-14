@@ -168,7 +168,7 @@ nav > ul > li:hover > ul,
 nav > ul > li:focus-within > ul {
   display: block; display: block;
 }
-#brand-heading2 {
+#brand-heading2, .brand-heading2 {
   display: flex;
   align-items: center; 
   gap: 16px;           
